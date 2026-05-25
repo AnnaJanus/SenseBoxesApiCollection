@@ -1,0 +1,26 @@
+info:
+  name: Box
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseURL}}/{{resource}}/{{id}}"
+  auth: inherit
+
+runtime:
+  variables:
+    - name: id
+      value: 65869bbcad6edf00074b933e
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: $._id
+      operator: isNotEmpty
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,4 @@
+name: PRD
+variables:
+  - name: baseURL
+    value: https://api.opensensemap.org

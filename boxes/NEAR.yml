@@ -1,0 +1,39 @@
+info:
+  name: NEAR
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseURL}}/{{resource}}?near={{location}}&maxDistance={{maxDistance}}"
+  params:
+    - name: near
+      value: "{{location}}"
+      type: query
+    - name: maxDistance
+      value: "{{maxDistance}}"
+      type: query
+  auth: inherit
+
+runtime:
+  variables:
+    - name: location
+      value: 21.04975,52.1385978
+    - name: maxDistance
+      value: "10000"
+  scripts:
+    - type: after-response
+      code: |-
+        const senseBoxIds = res.body.map(box => box._id).join(',');
+
+        bru.setVar("senseBoxIds",senseBoxIds);
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
