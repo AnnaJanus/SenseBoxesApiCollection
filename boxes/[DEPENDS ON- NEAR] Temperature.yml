@@ -20,7 +20,7 @@ runtime:
     - type: after-response
       code: |-
         const temperatures = res.body.map(measurement => measurement.value);
-        console.log(temperatures);
+        console.log(temperatures);          //rzuca mi tutaj (albo w poprzedniej linijce) quick-js:execution-end:with-error not a function - u Ciebie to dziala?
   assertions:
     - expression: res.status
       operator: eq
