@@ -5,13 +5,16 @@ info:
 
 http:
   method: GET
-  url: "{{baseURL}}/{{resource}}/data?boxId={{senseBoxIds}}&phenomenon=Temperatur"
+  url: "{{baseURL}}/{{resource}}/data?boxId={{senseBoxIds}}&phenomenon=Temperatur&format=json"
   params:
     - name: boxId
       value: "{{senseBoxIds}}"
       type: query
     - name: phenomenon
       value: Temperatur
+      type: query
+    - name: format
+      value: json
       type: query
   auth: inherit
 
@@ -20,7 +23,8 @@ runtime:
     - type: after-response
       code: |-
         const temperatures = res.body.map(measurement => measurement.value);
-        console.log(temperatures);
+        const max = Math.max(...temperatures);
+        console.log(max);
   assertions:
     - expression: res.status
       operator: eq
